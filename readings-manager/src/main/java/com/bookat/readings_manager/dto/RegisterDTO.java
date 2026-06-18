@@ -21,6 +21,5 @@ public class RegisterDTO {
     private String username;
     @NotBlank
     private String password;
-    @NotNull
-    private UserRole role;
+
 }
