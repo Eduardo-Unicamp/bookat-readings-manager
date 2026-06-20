@@ -1,6 +1,7 @@
 package com.bookat.readings_manager.services;
 
 import com.bookat.readings_manager.entity.Reading;
+import com.bookat.readings_manager.enums.ReadingStatus;
 import com.bookat.readings_manager.exception.ReadingNotFoundException;
 import com.bookat.readings_manager.infra.security.UserDetailsImpl;
 import com.bookat.readings_manager.repository.BookRepository;
@@ -40,9 +41,16 @@ public class ReadingService {
 
 
 
-    public ResponseDTO getReadings(UserDetailsImpl loggedUser){
+    public ResponseDTO getReadings(UserDetailsImpl loggedUser, String status_string){
         UUID userId = loggedUser.getUser().getUserId();
-        return new ResponseDTO(readingRepository.findByUserUserId(userId));
+
+        if(status_string==null || status_string.isBlank()){
+            return new ResponseDTO(readingRepository.findByUserUserId(userId));
+        }
+        ReadingStatus status = ReadingStatus.valueOf(status_string.toUpperCase());
+        return new ResponseDTO(readingRepository.findByUserUserIdAndReadingStatus(userId,status));
+
+
     }
 
     public void addReading(RequestDTO requestDTO,UserDetailsImpl loggedUser){

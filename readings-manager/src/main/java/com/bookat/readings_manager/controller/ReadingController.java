@@ -1,4 +1,5 @@
 package com.bookat.readings_manager.controller;
+import com.bookat.readings_manager.enums.ReadingStatus;
 import com.bookat.readings_manager.infra.security.UserDetailsImpl;
 import com.bookat.readings_manager.services.ReadingService;
 import com.bookat.readings_manager.dto.RequestDTO;
@@ -19,8 +20,13 @@ public class ReadingController {
     }
 
     @GetMapping()//get all tasks
-    public ResponseEntity<ResponseDTO> getReadings(@AuthenticationPrincipal UserDetailsImpl loggedUser){
-        ResponseDTO response = readingService.getReadings(loggedUser);
+    public ResponseEntity<ResponseDTO> getReadings(
+            @AuthenticationPrincipal UserDetailsImpl loggedUser,
+            @RequestParam(required = false) String status
+    )
+    {
+
+        ResponseDTO response = readingService.getReadings(loggedUser,status);
         return ResponseEntity.ok(response);
     }
 

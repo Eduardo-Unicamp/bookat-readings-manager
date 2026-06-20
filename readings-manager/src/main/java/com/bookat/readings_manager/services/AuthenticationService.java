@@ -4,6 +4,7 @@ import com.bookat.readings_manager.dto.AuthenticationDTO;
 import com.bookat.readings_manager.dto.AuthenticationResponseDTO;
 import com.bookat.readings_manager.dto.RegisterDTO;
 import com.bookat.readings_manager.entity.User;
+import com.bookat.readings_manager.enums.UserRole;
 import com.bookat.readings_manager.infra.security.TokenService;
 import com.bookat.readings_manager.infra.security.UserDetailsImpl;
 import com.bookat.readings_manager.repository.UserRepository;
@@ -51,7 +52,7 @@ public class AuthenticationService {
         newUser.setEmail(registerDTO.getEmail());
         newUser.setUsername(registerDTO.getUsername());
         newUser.setPassword(encryptedPassword);
-        newUser.setRole(registerDTO.getRole());
+        newUser.setRole(UserRole.USER);//every user registered on the website has role USER
 
         userRepository.save(newUser);
         return ResponseEntity.ok().build();
